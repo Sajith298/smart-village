@@ -1,0 +1,1367 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   ROOT VARIABLES
+======================================== */
+
+:root {
+    --bg: #07111f;
+    --sidebar: #0b192b;
+    --card: #102238;
+    --blue: #168bff;
+    --cyan: #36d9e8;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.08);
+
+    --input-bg: #0b1d38;
+    --input-text: #ffffff;
+    --input-border: rgba(120, 170, 230, 0.25);
+    --option-bg: #102344;
+    --option-text: #ffffff;
+}
+
+/* ========================================
+   GLOBAL
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* ========================================
+   DASHBOARD CONTAINER
+======================================== */
+
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    height: 100vh;
+    min-height: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    overflow: hidden;
+    transition: margin-left 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 35px;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+
+    font-weight: 800;
+    font-size: 18px;
+
+    box-shadow: 0 0 25px #168bff44;
+}
+
+.sidebar-brand h2 {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.sidebar-brand span {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* SIDEBAR MENU SCROLL */
+
+.sidebar-menu {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+    padding-right: 4px;
+
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.sidebar-menu:hover {
+    scrollbar-color: #64748b transparent;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 10px;
+}
+
+.sidebar-menu:hover::-webkit-scrollbar-thumb {
+    background: #64748b;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* SIDEBAR SECTION TITLE */
+
+.menu-title {
+    font-size: 10px;
+    color: #64748b;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin: 22px 10px 12px;
+}
+
+/* SIDEBAR MENU ITEM */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 10px 12px;
+    margin: 5px 0;
+
+    border-radius: 10px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+
+    transition: all 0.25s ease;
+}
+
+/* WEATHER STANDARD SIDEBAR ICON */
+
+.menu-item .sidebar-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    flex: 0 0 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+    text-align: center;
+
+    transition: all 0.25s ease;
+}
+
+/* FALLBACK FOR OLD SIDEBAR MARKUP */
+
+.menu-item > span:not(.sidebar-icon) {
+    width: 22px;
+    min-width: 22px;
+    font-size: 17px;
+    text-align: center;
+}
+
+/* SIDEBAR HOVER */
+
+.menu-item:hover,
+.menu-item.active {
+    background: linear-gradient(90deg, #168bff30, #36d9e810);
+    color: #ffffff;
+}
+
+.menu-item:hover .sidebar-icon,
+.menu-item.active .sidebar-icon {
+    transform: scale(1.05);
+}
+
+.menu-item.active {
+    border-left: 3px solid var(--cyan);
+    padding-left: 9px;
+}
+
+/* SIDEBAR ACCOUNT */
+
+.sidebar-account {
+    flex-shrink: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-account .menu-item {
+    margin: 4px 0;
+}
+
+.sidebar-account .logout {
+    margin-top: 4px;
+}
+
+.logout {
+    margin-top: 8px;
+}
+
+/* SIDEBAR FOOTER */
+
+.sidebar-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: 17px 10px 0;
+
+    border-top: 1px solid var(--border);
+
+    color: #36d9a0;
+    font-size: 11px;
+}
+
+.online-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    background: #36d9a0;
+    border-radius: 50%;
+
+    margin-right: 8px;
+
+    box-shadow: 0 0 10px #36d9a0;
+}
+
+/* HIDE SIDEBAR */
+
+.dashboard-container.sidebar-hidden .sidebar {
+    margin-left: -260px;
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+
+    height: 100vh;
+    min-height: 0;
+
+    padding: 32px 38px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.top-header h1 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.top-header p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.notification {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.profile-avatar {
+    width: 39px;
+    height: 39px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+
+    font-weight: 700;
+}
+
+.profile-info strong {
+    display: block;
+    font-size: 12px;
+}
+
+.profile-info span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* ========================================
+   HAMBURGER MENU
+======================================== */
+
+.menu-toggle {
+    display: block;
+    flex-shrink: 0;
+
+    background: #102238;
+    color: #36d9e8;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+
+    padding: 9px 13px;
+
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* ========================================
+   WELCOME SECTION
+======================================== */
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 35px;
+
+    border-radius: 17px;
+    border: 1px solid #168bff35;
+
+    background: linear-gradient(
+        110deg,
+        #123b65,
+        #10263e 65%,
+        #103a4d
+    );
+
+    position: relative;
+    overflow: hidden;
+
+    margin-bottom: 35px;
+}
+
+.welcome-section::after {
+    content: "";
+
+    position: absolute;
+
+    width: 200px;
+    height: 200px;
+
+    border-radius: 50%;
+
+    background: #36d9e8;
+
+    filter: blur(100px);
+    opacity: 0.18;
+
+    right: 10%;
+    top: 0;
+}
+
+.welcome-label {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.welcome-section h2 {
+    font-size: 25px;
+    margin: 14px 0;
+}
+
+.welcome-section p {
+    color: #c1d0df;
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.welcome-icon {
+    font-size: 65px;
+    position: relative;
+    z-index: 1;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* ========================================
+   SECTION HEADING
+======================================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+}
+
+.section-heading > span {
+    font-size: 11px;
+    color: var(--cyan);
+}
+
+/* ========================================
+   OVERVIEW CARDS
+======================================== */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 38px;
+}
+
+.overview-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+
+    padding: 22px;
+    border-radius: 14px;
+
+    transition: 0.3s;
+}
+
+.overview-card:hover,
+.monitor-card:hover,
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: #168bff80;
+    box-shadow: 0 12px 30px #00000030;
+}
+
+.card-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+    font-size: 19px;
+
+    margin-bottom: 17px;
+}
+
+.card-icon.blue {
+    background: #168bff22;
+}
+
+.card-icon.cyan {
+    background: #36d9e822;
+}
+
+.card-icon.purple {
+    background: #a78bfa22;
+}
+
+.card-icon.orange {
+    background: #fb923c22;
+}
+
+.overview-card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.overview-card h3 {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.overview-card > span {
+    color: #64748b;
+    font-size: 10px;
+}
+
+/* ========================================
+   MONITORING CARDS
+======================================== */
+
+.monitoring-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 38px;
+}
+
+.monitor-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+
+    padding: 22px;
+    border-radius: 14px;
+
+    transition: 0.3s;
+}
+
+.monitor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.monitor-icon {
+    font-size: 27px;
+}
+
+.status-badge {
+    font-size: 10px;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.pending {
+    color: #fbbf24;
+    background: #fbbf2420;
+}
+
+.monitor-card h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.monitor-card > p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    min-height: 40px;
+}
+
+.monitor-footer {
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 1px solid var(--border);
+
+    margin-top: 20px;
+    padding-top: 15px;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ========================================
+   PANCHAYAT SERVICES
+======================================== */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 35px;
+}
+
+.service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+    padding: 22px;
+
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.service-card > span {
+    font-size: 28px;
+}
+
+.service-card h3 {
+    font-size: 13px;
+    margin: 16px 0 9px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.dashboard-footer {
+    text-align: center;
+
+    border-top: 1px solid var(--border);
+
+    padding: 22px 5px;
+
+    color: #64748b;
+    font-size: 10px;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* ========================================
+   FORMS
+======================================== */
+
+input,
+select,
+textarea {
+    background: var(--input-bg);
+    color: var(--input-text);
+
+    border: 1px solid var(--input-border);
+    font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+select option {
+    background: var(--option-bg);
+    color: var(--option-text);
+}
+
+/* ========================================
+   TABLES
+======================================== */
+
+table {
+    color: var(--text);
+}
+
+th {
+    color: #a9c4e8;
+}
+
+td {
+    color: #d5e3f5;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main-content {
+        padding: 25px 20px;
+    }
+
+    .overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .monitoring-grid,
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 700px) {
+
+    .dashboard-container {
+        display: block;
+    }
+
+    .main-content {
+        width: 100%;
+        height: 100vh;
+        padding: 22px 15px;
+    }
+
+    .top-header h1 {
+        font-size: 21px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .welcome-section {
+        padding: 24px 20px;
+    }
+
+    .welcome-section h2 {
+        font-size: 20px;
+    }
+
+    .welcome-icon {
+        font-size: 40px;
+    }
+
+    .overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .monitoring-grid,
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overview-card {
+        padding: 16px;
+    }
+
+    /* MOBILE SIDEBAR */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 260px;
+        min-width: 260px;
+        height: 100vh;
+
+        z-index: 1000;
+
+        transform: translateX(-100%);
+        margin-left: 0;
+
+        transition: transform 0.3s ease;
+
+        overflow: hidden;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .dashboard-container.sidebar-hidden .sidebar {
+        margin-left: 0;
+    }
+
+    .sidebar-menu {
+        display: block;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .sidebar-footer {
+        margin-top: auto;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   LIGHT THEME VARIABLES
+======================================== */
+
+html.light-theme body {
+    --bg: #f1f5f9;
+    --sidebar: #ffffff;
+    --card: #ffffff;
+
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+
+    --input-bg: #f8fafc;
+    --input-text: #1e293b;
+    --input-border: #cbd5e1;
+
+    --option-bg: #f8fafc;
+    --option-text: #1e293b;
+
+    background: var(--bg) !important;
+    color: var(--text);
+
+    color-scheme: light;
+}
+
+/* ========================================
+   LIGHT THEME MAIN PAGE
+======================================== */
+
+html.light-theme body .main-content {
+    background: #f1f5f9 !important;
+}
+
+/* ========================================
+   LIGHT THEME SIDEBAR
+======================================== */
+
+html.light-theme body .sidebar {
+    background: #ffffff !important;
+    border-right: 1px solid #e2e8f0;
+}
+
+html.light-theme body .sidebar-brand h2,
+html.light-theme body .menu-title,
+html.light-theme body .menu-item {
+    color: #334155;
+}
+
+html.light-theme body .sidebar-brand span {
+    color: #64748b;
+}
+
+html.light-theme body .menu-item:hover,
+html.light-theme body .menu-item.active {
+    background: #e0f2fe;
+    color: #2563eb;
+}
+
+html.light-theme body .menu-item.active {
+    border-left-color: #0284c7;
+}
+
+/* ========================================
+   LIGHT THEME HEADER
+======================================== */
+
+html.light-theme body .top-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+html.light-theme body .top-header h1,
+html.light-theme body .profile-info strong {
+    color: #0f172a;
+}
+
+html.light-theme body .top-header p,
+html.light-theme body .profile-info span {
+    color: #64748b;
+}
+
+html.light-theme body .notification {
+    background: #f1f5f9;
+}
+
+/* ========================================
+   LIGHT THEME HAMBURGER
+======================================== */
+
+html.light-theme body .menu-toggle {
+    background: #e2e8f0;
+    color: #2563eb;
+    border: 1px solid #cbd5e1;
+}
+
+html.light-theme body .menu-toggle:hover {
+    background: #cbd5e1;
+    color: #1d4ed8;
+}
+
+/* ========================================
+   LIGHT THEME INTRO & INFO CARDS
+======================================== */
+
+html.light-theme body .page-intro,
+html.light-theme body .welcome-section,
+html.light-theme body .notice-info,
+html.light-theme body .emergency-info,
+html.light-theme body .parking-information,
+html.light-theme body .info-note,
+html.light-theme body .weather-note,
+html.light-theme body .profile-note {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+
+html.light-theme body .welcome-section h2,
+html.light-theme body .page-intro h1,
+html.light-theme body .page-intro h2,
+html.light-theme body .notice-info h3,
+html.light-theme body .emergency-info h3,
+html.light-theme body .parking-information h3 {
+    color: #0f172a;
+}
+
+html.light-theme body .welcome-section p,
+html.light-theme body .page-intro p,
+html.light-theme body .notice-info p,
+html.light-theme body .emergency-info p,
+html.light-theme body .parking-information p {
+    color: #475569;
+}
+
+html.light-theme body .welcome-label,
+html.light-theme body .section-heading > span {
+    color: #0284c7;
+}
+
+/* ========================================
+   LIGHT THEME SECTION HEADINGS
+======================================== */
+
+html.light-theme body .section-heading h2 {
+    color: #0f172a;
+}
+
+/* ========================================
+   LIGHT THEME COMMON CARDS
+======================================== */
+
+html.light-theme body .overview-card,
+html.light-theme body .monitor-card,
+html.light-theme body .service-card,
+html.light-theme body .settings-card,
+html.light-theme body .content-card,
+html.light-theme body .stat-card,
+html.light-theme body .table-container,
+html.light-theme body .light-summary-card,
+html.light-theme body .light-card,
+html.light-theme body .weather-card,
+html.light-theme body .sensor-section,
+html.light-theme body .parking-summary-card,
+html.light-theme body .parking-slot-card,
+html.light-theme body .complaint-form-card,
+html.light-theme body .complaint-history-card,
+html.light-theme body .notice-card,
+html.light-theme body .emergency-card,
+html.light-theme body .profile-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+
+/* ========================================
+   LIGHT THEME CARD HEADINGS
+======================================== */
+
+html.light-theme body .overview-card h3,
+html.light-theme body .monitor-card h3,
+html.light-theme body .service-card h3,
+html.light-theme body .settings-card h3,
+html.light-theme body .light-card h3,
+html.light-theme body .weather-value,
+html.light-theme body .parking-slot-header h3,
+html.light-theme body .parking-information h3,
+html.light-theme body .notice-card h3,
+html.light-theme body .emergency-card h3,
+html.light-theme body .profile-top h2 {
+    color: #0f172a;
+}
+
+/* ========================================
+   LIGHT THEME CARD DESCRIPTIONS
+======================================== */
+
+html.light-theme body .overview-card p,
+html.light-theme body .monitor-card > p,
+html.light-theme body .service-card p,
+html.light-theme body .light-card p,
+html.light-theme body .weather-label,
+html.light-theme body .weather-card p,
+html.light-theme body .parking-summary-card h3,
+html.light-theme body .parking-summary-card p,
+html.light-theme body .parking-slot-card p,
+html.light-theme body .complaint-form-card > p,
+html.light-theme body .notice-card > p,
+html.light-theme body .emergency-card p,
+html.light-theme body .profile-top p {
+    color: #475569;
+}
+
+html.light-theme body .overview-card > span,
+html.light-theme body .monitor-footer,
+html.light-theme body .light-details,
+html.light-theme body .weather-unit,
+html.light-theme body .sensor-row span,
+html.light-theme body .sensor-row strong,
+html.light-theme body .settings-description,
+html.light-theme body .settings-row p,
+html.light-theme body .settings-note {
+    color: #64748b;
+}
+
+html.light-theme body .weather-unit {
+    color: #0284c7;
+}
+
+/* ========================================
+   LIGHT THEME STATUS BADGES
+======================================== */
+
+html.light-theme body .status-badge.pending,
+html.light-theme body .light-status,
+html.light-theme body .sensor-status,
+html.light-theme body .parking-status {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* ========================================
+   LIGHT THEME NOTICE BADGES
+======================================== */
+
+html.light-theme body .notice-badge {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+html.light-theme body .notice-badge.important-badge {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* ========================================
+   LIGHT THEME EMERGENCY & NOTICE
+======================================== */
+
+html.light-theme body .emergency-number,
+html.light-theme body .notice-category {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+/* ========================================
+   LIGHT THEME FORMS
+======================================== */
+
+html.light-theme body input,
+html.light-theme body select,
+html.light-theme body textarea {
+    background: #f8fafc;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+}
+
+html.light-theme body input::placeholder,
+html.light-theme body textarea::placeholder {
+    color: #94a3b8;
+}
+
+html.light-theme body input:disabled {
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+html.light-theme body .complaint-form label,
+html.light-theme body .profile-field label {
+    color: #334155;
+}
+
+/* ========================================
+   LIGHT THEME DROPDOWN
+======================================== */
+
+html.light-theme body select {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+}
+
+html.light-theme body select option {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+}
+
+/* ========================================
+   LIGHT THEME BUTTONS
+======================================== */
+
+html.light-theme body .submit-btn,
+html.light-theme body .settings-btn,
+html.light-theme body .profile-btn {
+    color: #ffffff;
+}
+
+/* ========================================
+   LIGHT THEME SETTINGS
+======================================== */
+
+html.light-theme body .settings-row {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+html.light-theme body .settings-row h4,
+html.light-theme body .theme-toggle-row h4 {
+    color: #1e293b;
+}
+
+html.light-theme body .settings-row input[type="checkbox"] {
+    accent-color: #0284c7;
+}
+
+/* ========================================
+   LIGHT THEME PROFILE
+======================================== */
+
+html.light-theme body .profile-field input {
+    background: #f8fafc;
+}
+
+/* ========================================
+   LIGHT THEME TABLES
+======================================== */
+
+html.light-theme body table {
+    background: #ffffff;
+    color: #1e293b;
+}
+
+html.light-theme body th {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+html.light-theme body td {
+    color: #475569;
+    border-color: #e2e8f0;
+}
+
+html.light-theme body .complaint-table .empty-message {
+    color: #64748b;
+}
+
+/* ========================================
+   LIGHT THEME BORDERS
+======================================== */
+
+html.light-theme body .monitor-footer,
+html.light-theme body .light-details,
+html.light-theme body .sensor-row,
+html.light-theme body .notice-meta {
+    border-color: #e2e8f0;
+}
+
+/* ========================================
+   LIGHT THEME FOOTER
+======================================== */
+
+html.light-theme body .dashboard-footer {
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ========================================
+   LIGHT THEME WEATHER
+======================================== */
+
+html.light-theme body .weather-intro {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+
+html.light-theme body .weather-intro h2 {
+    color: #0f172a;
+}
+
+html.light-theme body .weather-intro p {
+    color: #475569;
+}
+
+/* ========================================
+   LIGHT THEME PARKING SUMMARY
+======================================== */
+
+html.light-theme body .parking-summary-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #1e293b !important;
+}
+
+html.light-theme body .parking-summary-card h3 {
+    color: #475569 !important;
+}
+
+html.light-theme body .parking-summary-card h2 {
+    color: #0f172a !important;
+}
+
+html.light-theme body .parking-summary-card p {
+    color: #64748b !important;
+}
+
+/* ========================================
+   GLOBAL SCROLLBAR
+======================================== */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #64748b transparent;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #64748b;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+    background-clip: padding-box;
+}
+
+/* ========================================
+   LIGHT THEME SCROLLBAR
+======================================== */
+
+html.light-theme body * {
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+html.light-theme body *::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    background-clip: padding-box;
+}
+
+html.light-theme body *::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+    background-clip: padding-box;
+}
+
+html.light-theme body .sidebar-menu {
+    scrollbar-color: transparent transparent;
+}
+
+html.light-theme body .sidebar-menu:hover {
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+html.light-theme body .sidebar-menu:hover::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+}
+
+html.light-theme body .sidebar-menu::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
