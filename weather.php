@@ -1581,11 +1581,6 @@ function changeTipLanguage(button, language) {
     button.classList.add("active");
 }
 
-// AUTO REFRESH EVERY 10 SECONDS
-
-setTimeout(function () {
-    location.reload();
-}, 10000);
 
 </script>
 
